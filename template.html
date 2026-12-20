@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>選課時間表</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231d2733'/%3E%3Crect x='3' y='3' width='4' height='6' fill='%238fb8f0'/%3E%3Crect x='9' y='6' width='4' height='7' fill='%238fd3a6'/%3E%3C/svg%3E">
+<style>
+/*STYLE*/
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>選課時間表</h1>
+  <label class="sr" for="uni">大學</label>
+  <select id="uni"></select>
+  <select id="uni-private" aria-label="院校" hidden></select>
+  <p class="asof" id="asof"></p>
+  <div class="top-actions">
+    <button type="button" id="restore-data" hidden>還原內建資料</button>
+    <button type="button" id="import-html">更新課程資料</button>
+    <input type="file" id="data-file" hidden>
+  </div>
+</header>
+
+<main>
+  <section class="find" aria-label="搜尋科目">
+    <div class="find-form">
+      <label class="sr" for="q">搜尋科目</label>
+      <input id="q" type="search" placeholder="編號、名稱或導師，例如 SS1012" autocomplete="off" spellcheck="false" autofocus>
+      <div class="filters">
+        <label>程度 <select id="level"></select></label>
+        <label>GE 範疇 <select id="ge"></select></label>
+      </div>
+      <label class="check"><input type="checkbox" id="thesis"> 只看論文及專題</label>
+    </div>
+    <div id="results" class="results"></div>
+  </section>
+
+  <section class="table" aria-label="時間表">
+    <div class="planbar">
+      <div id="plans" class="plans" role="group" aria-label="我的時間表"></div>
+      <div class="plan-actions">
+        <button type="button" id="add-activity">加活動</button>
+        <button type="button" id="scan">掃描匯入</button>
+        <input type="file" id="scan-file" accept="image/*,.pdf,application/pdf" hidden>
+        <div class="menu-wrap">
+          <button type="button" id="plan-menu-button" aria-haspopup="true" aria-expanded="false">時間表選項</button>
+          <div id="plan-menu" class="menu" hidden>
+            <button type="button" data-act="rename">改名</button>
+            <button type="button" data-act="duplicate">複製此時間表</button>
+            <button type="button" data-act="delete">刪除此時間表</button>
+            <hr>
+            <button type="button" data-act="pdf-one">匯出此時間表（PDF）</button>
+            <button type="button" data-act="pdf-all">匯出所有時間表（PDF）</button>
+            <hr>
+            <button type="button" data-act="backup">備份所有時間表（JSON）</button>
+            <button type="button" data-act="restore">由備份還原</button>
+          </div>
+          <input type="file" id="plan-file" accept=".json,application/json" hidden>
+        </div>
+      </div>
+    </div>
+    <div id="preview-bar" class="preview-bar" hidden></div>
+    <div id="grid-scroll" class="grid-scroll"><div id="grid" class="grid"></div></div>
+    <div id="unscheduled" class="unscheduled"></div>
+  </section>
+
+  <aside class="chosen" id="chosen" aria-label="已選 section"></aside>
+</main>
+
+<div id="toast" class="toast" role="status" hidden></div>
+<dialog id="dialog"></dialog>
+
+<script type="application/json" id="packed-data">/*DATA*/</script>
+<script type="application/json" id="extra-data">/*EXTRA*/</script>
+<script type="module">
+/*SCRIPT*/
+</script>
+</body>
+</html>
